@@ -1,0 +1,279 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+}
+
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4da6;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1a8c;
+    transform: scale(1.05);
+}
+
+.stars::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveStars 60s linear infinite;
+}
+
+@keyframes moveStars {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-500px);
+    }
+}
+
+.carousel {
+    display: flex;
+    transition: transform 0.8s ease-in-out;
+    z-index: 1;
+}
+
+.carousel-container {
+    width: 90vw;    /* Contenedor flexible */
+    max-width: 600px;   /* Tamaño máximo */
+    height: auto;
+    max-height: 70vh;   /* Para no pasar el alto de pantalla */
+    overflow: hidden;
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel img {
+    width: 100%;    /* Ocupa todo el ancho del contenedor */
+    height: 100%;   /* Ocupa todo el alto del contenedor */
+    object-fit: contain;    /* 🔑 Se ve completa, no se recorta */
+    flex-shrink: 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 77, 166, 0.4);
+    display: block;
+    margin: auto;   /* Centrado perfecto */
+}
+
+.carousel img:hover {
+    transform: scale(1.05);
+}
+
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.nav-btn {
+    background: rgba(255, 77, 166, 0.7);
+    border: none;
+    color: white;
+    font-size: 25px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    margin: 10px;
+    transition: 0.3s;
+    position: relative;
+    z-index: 20;    /* 🔥 MÁS ALTO QUE TODO */
+}
+
+.nav-btn:hover {
+    background: #ff4da6;
+    transform: scale(1.1) translateY(-50%);
+}
+
+/* Botones izquierdo/derecho */
+.nav-btn.left {
+    left: 10px;
+}
+
+.nav-btn.right {
+    right: 10px;
+}
+
+
+.heart {
+    font-size: 80px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;   /* 🔥 ESTO ES LA CLAVE */
+    z-index: 0;
+}
+
+/* BOTÓN PREMIUM */
+.restart-btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 16px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(45deg, #ff4da6, #ff1a8c);
+    color: white;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 20px #ff4da6;
+    transition: 0.4s;
+    position: relative;
+    z-index: 2;
+}
+
+.restart-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #ff1a8c;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 10px #ff4da6;
+    }
+
+    50% {
+        box-shadow: 0 0 30px #ff1a8c;
+    }
+
+    100% {
+        box-shadow: 0 0 10px #ff4da6;
+    }
+}
+
+.fade-out {
+    animation: fadeOut 0.8s forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}
+
+#finalScreen {
+    position: relative;
+    z-index: 1;
+}
+
+/* Imagen de Saori Kido */
+.professional-img {
+    width: 90%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    margin: 40px auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(255, 77, 166, 0.5), 
+                0 0 20px rgba(255, 77, 166, 0.3) inset;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    position: relative;
+}
+
+/* Contenedor para el efecto de neón animado */
+.professional-img-wrapper {
+    display: inline-block;
+    position: relative;
+    border-radius: 20px;
+}
+
+/* Capa de resplandor de neón detrás de la imagen */
+.professional-img-wrapper::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #ff4da6, #ff1a8c, #ff77c9, #ff4da6);
+    z-index: -1;
+    filter: blur(20px);
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+    animation: neonGlow 3s linear infinite;
+}
+
+/* Hover sobre la imagen: zoom + rebote + resplandor más intenso */
+.professional-img-wrapper:hover .professional-img {
+    animation: hoverBounce 0.6s ease forwards;
+    transform: scale(1.08);
+    filter: brightness(1.15);
+}
+
+/* Intensificar neón al hover */
+.professional-img-wrapper:hover::after {
+    opacity: 1;
+    filter: blur(30px);
+}
+
+/* Animación de rebote */
+@keyframes hoverBounce {
+    0% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1.08) translateY(-8px);
+    }
+    70% {
+        transform: scale(1.05) translateY(-4px);
+    }
+    100% {
+        transform: scale(1.07) translateY(-6px);
+    }
+}
+
+/* Animación de resplandor neón */
+@keyframes neonGlow {
+    0% { filter: blur(20px) hue-rotate(0deg); }
+    50% { filter: blur(25px) hue-rotate(45deg); }
+    100% { filter: blur(20px) hue-rotate(0deg); }
+}
